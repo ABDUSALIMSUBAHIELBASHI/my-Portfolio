@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdu Salim - Web Developer Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #3498db;
+  --primary-dark: #2980b9;
+  --secondary: #2c3e50;
+  --light: #f4f7f6;
+  --dark: #333;
+  --white: #ffffff;
+  --shadow: 0 5px 15px rgba(0,0,0,0.1);
+  --transition: all 0.3s ease;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;line-height:1.6;color:var(--dark);background-color:var(--white);overflow-x:hidden;}
+ul{list-style:none;}a{text-decoration:none;}
+.container{max-width:1100px;margin:0 auto;padding:0 20px;}
+.section{padding:80px 0;}
+.bg-light{background-color:var(--light);}
+.bg-dark{background-color:var(--secondary);color:var(--white);}
+.text-center{text-align:center;}
+.mt-4{margin-top:2rem;}
+.section-title{text-align:center;font-size:2.5rem;margin-bottom:60px;position:relative;color:var(--secondary);}
+.section-title::after{content:'';display:block;width:60px;height:4px;background:var(--primary);margin:10px auto 0;border-radius:2px;}
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.8s ease;}
+.reveal.active{opacity:1;transform:translateY(0);}
+.btn{display:inline-block;background:var(--primary);color:var(--white);padding:12px 30px;border-radius:50px;font-weight:600;transition:var(--transition);border:2px solid var(--primary);cursor:pointer;}
+.btn:hover{background:transparent;color:var(--primary);}
+.btn-outline{background:transparent;color:var(--primary);border:2px solid var(--primary);}
+.btn-outline:hover{background:var(--primary);color:var(--white);}
+.btn-sm{padding:8px 20px;font-size:0.9rem;}
+.btn-block{width:100%;display:block;text-align:center;}
+header{background:var(--white);box-shadow:var(--shadow);position:fixed;width:100%;top:0;z-index:1000;}
+.navbar{display:flex;justify-content:space-between;align-items:center;height:80px;}
+.logo{font-size:1.8rem;font-weight:700;color:var(--secondary);}
+.logo span{color:var(--primary);}
+.nav-links{display:flex;gap:20px;}
+.nav-links a{color:var(--secondary);font-weight:500;transition:var(--transition);position:relative;}
+.nav-links a:hover,.nav-links a.active-link{color:var(--primary);}
+.auth-links{display:flex;gap:10px;align-items:center;}
+.lang-btn{background:var(--secondary);color:white;border:none;padding:5px 15px;border-radius:20px;font-size:0.8rem;cursor:pointer;margin-left:10px;}
+.lang-btn:hover{background:var(--primary);}
+.hamburger{display:none;cursor:pointer;font-size:1.5rem;color:var(--secondary);}
+.hero{height:100vh;display:flex;align-items:center;padding-top:80px;}
+.hero-container{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
+.hero-content h1{font-size:3.5rem;line-height:1.2;margin-bottom:20px;color:var(--secondary);}
+.hero-content h1 span{color:var(--primary);}
+.hero-subtitle{font-size:1.5rem;color:#666;margin-bottom:20px;}
+.hero-description{margin-bottom:30px;max-width:500px;}
+.hero-img-wrapper{position:relative;text-align:center;}
+.hero-img-wrapper img{width:100%;max-width:450px;border-radius:30% 70% 70% 30%/30% 30% 70% 70%;box-shadow:var(--shadow);animation:morph 5s ease-in-out infinite;}
+@keyframes morph{0%{border-radius:30% 70% 70% 30%/30% 30% 70% 70%;}50%{border-radius:70% 30% 30% 70%/70% 70% 30% 30%;}100%{border-radius:30% 70% 70% 30%/30% 30% 70% 70%;}}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;}
+.card{background:var(--white);padding:40px 30px;border-radius:10px;box-shadow:var(--shadow);text-align:center;transition:var(--transition);}
+.card:hover{transform:translateY(-10px);}
+.card i{color:var(--primary);margin-bottom:20px;}
+.card h3{margin-bottom:15px;color:var(--secondary);}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+.skill-item{margin-bottom:20px;}
+.skill-header{display:flex;justify-content:space-between;margin-bottom:5px;font-weight:600;}
+.skill-bar{height:10px;background:#ddd;border-radius:5px;overflow:hidden;}
+.skill-fill{height:100%;background:var(--primary);border-radius:5px;width:0;transition:width 1.5s ease-in-out;}
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.portfolio-item{position:relative;overflow:hidden;border-radius:10px;box-shadow:var(--shadow);}
+.portfolio-item img{width:100%;height:250px;object-fit:cover;transition:var(--transition);display:block;}
+.portfolio-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(52,152,219,0.9);display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0;transition:var(--transition);color:white;}
+.portfolio-item:hover img{transform:scale(1.1);}
+.portfolio-item:hover .portfolio-overlay{opacity:1;}
+.form-wrapper{max-width:600px;margin:0 auto;}
+.input-group{margin-bottom:20px;}
+.input-group input,.input-group textarea{width:100%;padding:15px;border:1px solid #ddd;border-radius:5px;font-family:inherit;transition:var(--transition);}
+.input-group input:focus,.input-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 5px rgba(52,152,219,0.3);}
+.auth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:40px;}
+.bg-dark .card{color:var(--secondary);}
+footer{background:#1a252f;color:#fff;padding:30px 0;text-align:center;}
+html[dir="rtl"] .hero-content{text-align:right;}
+html[dir="rtl"] .skills-left{text-align:right;}
+html[dir="rtl"] .lang-btn{margin-right:10px;margin-left:0;}
+html[dir="rtl"] .nav-links{padding-right:0;}
+@media(max-width:768px){
+.hero-content h1{font-size:2.5rem;}
+.hero-container,.skills-grid{grid-template-columns:1fr;text-align:center;}
+html[dir="rtl"] .hero-content{text-align:center;}
+html[dir="rtl"] .skills-left{text-align:center;}
+.hero-btns{justify-content:center;display:flex;gap:10px;}
+.hamburger{display:block;z-index:1001;}
+.nav-links{position:fixed;top:0;right:-100%;width:70%;height:100vh;background:var(--white);flex-direction:column;justify-content:center;align-items:center;box-shadow:-5px 0 15px rgba(0,0,0,0.1);transition:var(--transition);z-index:1000;}
+html[dir="rtl"] .nav-links{right:auto;left:-100%;}
+html[dir="rtl"] .nav-links.nav-active{left:0;}
+html[dir="ltr"] .nav-links.nav-active{right:0;}
+.auth-links{display:none;}
+}
+.card{transition:transform 0.5s ease,box-shadow 0.5s ease;}
+.card:hover{transform:translateY(-10px) scale(1.05);box-shadow:0 15px 25px rgba(0,0,0,0.2);}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="navbar container">
+<div class="logo">Abdu<span>Salim.</span></div>
+<ul class="nav-links">
+<li><a href="#home" class="nav-item" data-i18n="home">Home</a></li>
+<li><a href="#services" class="nav-item" data-i18n="services">Services</a></li>
+<li><a href="#skills" class="nav-item" data-i18n="skills">Skills</a></li>
+<li><a href="#portfolio" class="nav-item" data-i18n="portfolio">Portfolio</a></li>
+<li><a href="#contact" class="nav-item" data-i18n="contact">Contact</a></li>
+<li><a href="#settings" class="nav-item">Settings</a></li>
+</ul>
+<div class="auth-links">
+<a href="signuphttps://groups.google.com/g/django-users/c/veJDFEwFgT4/m/ZcJiBQl0BAAJ" class="btn btn-sm" data-i18n="signup">Sign Up</a>
+<a href="loginhttps://groups.google.com/g/django-users/c/veJDFEwFgT4/m/ZcJiBQl0BAAJ" class="btn btn-sm btn-outline" data-i18n="login">Log In</a>
+<button class="lang-btn" onclick="toggleLanguage()">عربي / EN</button>
+</div>
+<div class="hamburger"><i class="fas fa-bars"></i></div>
+</nav>
+</header>
+
+<section id="home" class="hero">
+<div class="container hero-container">
+<div class="hero-content reveal">
+<p class="hero-subtitle" data-i18n="role">Web Developer | UI/UX Designer</p>
+<h1 data-i18n="greeting">Building Digital <br><span>Experiences</span></h1>
+<p class="hero-description" data-i18n="heroDesc">
+I am a passionate developer specializing in HTML, CSS, and JavaScript. I turn coffee into code and ideas into reality.
+</p>
+<div class="hero-btns">
+<a href="contact https://audiomack.com/empresse26/song/fire-meh" class="btn" data-i18n="hireMe">ire MeH</a>
+<a href="portfolio https://itsmywork.com/" class="btn btn-outline" data-i18n="myWork">My Work</a>
+</div>
+<div class="mt-4 social-hero">
+<a href="d.jpeg" style="font-size:1.5rem;margin-right:15px;color:var(--secondary)"><i class="fab fa-github"></i></a>
+<a href="31.jpg" style="font-size:1.5rem;margin-right:15px;color:var(--secondary)"><i class="fab fa-linkedin"></i></a>
+<a href="d.jpeg" style="font-size:1.5rem;color:var(--secondary)"><i class="fab fa-twitter"></i></a>
+</div>
+</div>
+<div class="hero-img-wrapper reveal">
+<img src="b.jpeg" alt="Abdu Salim">
+</div>
+</div>
+</section>
+
+<section id="services" class="section bg-light">
+<div class="container">
+<h2 class="section-title reveal" data-i18n="servicesTitle">My Services</h2>
+<div class="grid-3">
+<div class="card reveal"><i class="fas fa-code fa-3x"></i>
+<h3 data-i18n="serv1Title">Web Development</h3>
+<p data-i18n="serv1Desc">Responsive websites built with semantic HTML, modern CSS, and vanilla JavaScript.</p>
+</div>
+<div class="card reveal"><i class="fas fa-paint-brush fa-3x"></i>
+<h3 data-i18n="serv2Title">UI/UX Design</h3>
+<p data-i18n="serv2Desc">Creating clean, user-friendly interfaces that look great on all devices.</p>
+</div>
+<div class="card reveal"><i class="fas fa-rocket fa-3x"></i>
+<h3 data-i18n="serv3Title">Optimization</h3>
+<p data-i18n="serv3Desc">Speeding up websites and ensuring SEO best practices are followed.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="skills" class="section">
+<div class="container">
+<h2 class="section-title reveal" data-i18n="skillsTitle">My Skills</h2>
+<div class="skills-grid">
+<div class="skills-left reveal">
+<h3 style="margin-bottom:20px;" data-i18n="techExpTitle">Technical Expertise</h3>
+<p style="margin-bottom:20px;" data-i18n="techExpDesc">I have been working with web technologies for 4 years. I constantly update my skills to match the latest industry trends.</p>
+<img src="111.avif" alt="Coding" style="width:100%; border-radius:10px;">
+</div>
+<div class="skills-right reveal">
+<div class="skill-item">
+<div class="skill-header"><span>HTML5</span><span>95%</span></div>
+<div class="skill-bar"><div class="skill-fill" data-width="95%"></div></div></div>
+<div class="skill-item">
+<div class="skill-header"><span>CSS3 & Flexbox/Grid</span><span>90%</span></div>
+<div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div></div>
+<div class="skill-item">
+<div class="skill-header"><span>JavaScript</span><span>85%</span></div>
+<div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div></div>
+<div class="skill-item">
+<div class="skill-header"><span>Git & GitHub</span><span>80%</span></div>
+<div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="portfolio" class="section bg-light">
+<div class="container">
+<h2 class="section-title reveal" data-i18n="recentWork">Recent Work</h2>
+<div class="portfolio-grid">
+<div class="portfolio-item reveal">
+<img src="https://placehold.co/400x300/2c3e50/FFF?text=E-Commerce" alt="Project 1">
+<div class="portfolio-overlay">
+<h3 data-i18n="proj1">E-Commerce Site</h3>
+<p>HTML, CSS, JS</p>
+<a href="https://html-css-js.com/" class="btn btn-sm btn-outline" style="margin-top:10px;color:rgb(65, 177, 55)order-color:white;" data-i18n="viewBtn">View</a>
+</div>
+</div>
+<div class="portfolio-item reveal">
+<img src="https://placehold.co/400x300/e74c3c/FFF?text=Dashboard" alt="Project 2">
+<div class="portfolio-overlay">
+<h3 data-i18n="proj2">Admin Dashboard</h3>
+<p>Grid Layout & Charts</p>
+<a href="https://www.iotasoft.com/use-cases/efficiently
+-migrating-and-enhancing-process-graphics-for-optimized-
+operations?gad_source=1&gad_campaignid=22586274155&gbraid=0AAAAA-
+Fty4LWeD5LzX1ulywurrI7Uou3p&gclid=Cj0KCQiAoZDJBhC0ARIsAERP-
+F8Gb9Fois-OS5V4Bs6KESMX-drvmzLjTbLrkHDCv4ND8Zvu9VvodhUa
+AvfEEALw_wcB" class="btn btn-sm btn-outline" style="margin-top:
+10px;color:white;border-color:white;" data-i18n="viewBtn">View</a>
+</div>
+</div>
+<div class="portfolio-item reveal">
+<img src="https://placehold.co/400x300/27ae60/FFF?text=Travel+App" alt="Project 3">
+<div class="portfolio-overlay">
+<h3 data-i18n="proj3">Travel Agency</h3>
+<p>Landing Page</p>
+<a href="https://www.youware.com/create?utm_sour
+ce=google-aiwebsite-words&gad_source=1&gad_campaig
+nid=22530014303&gbraid=0AAAAA_Sj9IgEDOimrNnrquTuzdJT
+gwVlk&gclid=Cj0KCQiAoZDJBhC0ARIsA
+ERP-F95jQxaRdhcKFFI7FYGyT4E6v2kzIdmyiZUvdv0jTpbXm
+J4dqeGoVEaAi-AEALw_wcB" class="btn btn-sm btn-o
+utline" style="margin-top:10px;color:rgb(158, 57, 57);border-color:white;" data-i18n="viewBtn">View</a>
+</div>
+</div>
+</div>
+<div class="text-center mt-4 reveal">
+<a href="https://github.com/ABDUSALIMSUBAHIELBASHI?tab=repositories" target="_blank" class="btn btn-outline" data-i18n="viewGithub">View All on GitHub</a>
+</div>
+</div>
+</section>
+
+<section id="settings" class="section bg-light">
+<div class="container">
+<h2 class="section-title reveal">Settings & Updates</h2>
+<div class="grid-3">
+<div class="card reveal">
+<h3>Theme</h3>
+<button class="btn" onclick="document.body.style.backgroundColor='#f4f7f6'; document.body.style.color='var(--dark)'">Light</button>
+<button class="btn" onclick="document.body.style.backgroundColor='#2c3e50'; document.body.style.color='white'">Dark</button>
+</div>
+<div class="card reveal">
+<h3>System Updates</h3>
+<p>Update Status:</p>
+<div class="skill-bar">
+<div class="skill-fill" style="width:70%; background:orange;">70%</div>
+</div>
+</div>
+<div class="card reveal">
+<h3>Network</h3>
+<p>Wi-Fi Status: <span style="color:green;">Connected</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="section">
+<div class="container form-wrapper">
+<h2 class="section-title reveal" data-i18n="contactTitle">Get In Touch</h2>
+<form id="contactForm" class="card reveal">
+<div class="input-group"><label data-i18n="formName">Name</label><input type="text" id="name" required placeholder="John Doe"></div>
+<div class="input-group"><label data-i18n="formEmail">Email</label><input type="email" id="email" required placeholder="john@example.com"></div>
+<div class="input-group"><label data-i18n="formMessage">Message</label><textarea id="message" required rows="5" placeholder="Your message here..."></textarea></div>
+<button type="submit" class="btn btn-block" data-i18n="formSubmit">Send Message</button>
+</form>
+</div>
+</section>
+
+<footer>
+<p>&copy; 2025 Abdu Salim. All Rights Reserved.</p>
+</footer>
+
+<script>
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+hamburger.addEventListener('click', ()=>{navLinks.classList.toggle('nav-active');});
+
+const reveals = document.querySelectorAll('.reveal');
+window.addEventListener('scroll',()=>{
+  reveals.forEach(el=>{
+    const windowHeight=window.innerHeight; const revealTop=el.getBoundingClientRect().top;
+    if(revealTop<windowHeight-100){el.classList.add('active');}
+  });
+});
+
+const skillFills = document.querySelectorAll('.skill-fill');
+window.addEventListener('scroll',()=>{
+  skillFills.forEach(el=>{
+    const top=el.getBoundingClientRect().top;
+    if(top<window.innerHeight-50){
+      el.style.width=el.getAttribute('data-width');
+    }
+  });
+});
+
+let lang='en';
+const i18n={
+'en':{
+home:'Home',services:'Services',skills:'Skills',portfolio:'Portfolio',contact:'Contact',signup:'Sign Up',login:'Log In',
+role:'Web Developer | UI/UX Designer',greeting:'Building Digital <br><span>Experiences</span>',heroDesc:'I am a passionate developer specializing in HTML, CSS, and JavaScript. I turn coffee into code and ideas into reality.',
+hireMe:'Hire Me',myWork:'My Work',servicesTitle:'My Services',serv1Title:'Web Development',serv1Desc:'Responsive websites built with semantic HTML, modern CSS, and vanilla JavaScript.',
+serv2Title:'UI/UX Design',serv2Desc:'Creating clean, user-friendly interfaces that look great on all devices.',serv3Title:'Optimization',serv3Desc:'Speeding up websites and ensuring SEO best practices are followed.',
+skillsTitle:'My Skills',techExpTitle:'Technical Expertise',techExpDesc:'I have been working with web technologies for 4 years. I constantly update my skills to match the latest industry trends.',
+recentWork:'Recent Work',proj1:'E-Commerce Site',proj2:'Admin Dashboard',proj3:'Travel Agency',viewBtn:'View',viewGithub:'View All on GitHub',
+contactTitle:'Get In Touch',formName:'Name',formEmail:'Email',formMessage:'Message',formSubmit:'Send Message'
+},
+'ar':{
+home:'الرئيسية',services:'الخدمات',skills:'المهارات',portfolio:'المشاريع',contact:'اتصل',signup:'تسجيل',login:'دخول',
+role:'مطور ويب | مصمم واجهات',greeting:'بناء تجارب <br><span>رقمية</span>',heroDesc:'أنا مطور شغوف متخصص في HTML و CSS و JavaScript. أحول الأفكار إلى واقع.',
+hireMe:'توظيفي',myWork:'أعمالي',servicesTitle:'خدماتي',serv1Title:'تطوير المواقع',serv1Desc:'مواقع متجاوبة باستخدام HTML و CSS و JavaScript.',
+serv2Title:'تصميم واجهات',serv2Desc:'إنشاء واجهات نظيفة وسهلة الاستخدام.',serv3Title:'تحسين الأداء',serv3Desc:'تسريع المواقع وضمان أفضل الممارسات لـ SEO.',
+skillsTitle:'مهاراتي',techExpTitle:'الخبرة التقنية',techExpDesc:'لقد عملت مع تقنيات الويب لمدة 4 سنوات وأحدث مهاراتي باستمرار.',
+recentWork:'أحدث المشاريع',proj1:'متجر إلكتروني',proj2:'لوحة تحكم',proj3:'تطبيق سياحي',viewBtn:'عرض',viewGithub:'عرض الكل على GitHub',
+contactTitle:'تواصل معي',formName:'الاسم',formEmail:'البريد الإلكتروني',formMessage:'الرسالة',formSubmit:'إرسال'
+}};
+function toggleLanguage(){
+lang=(lang==='en')?'ar':'en';
+document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+document.querySelectorAll('[data-i18n]').forEach(el=>{
+  el.innerHTML=i18n[lang][el.getAttribute('data-i18n')];
+});
+}
+
+const searchInput=document.createElement('input');
+searchInput.setAttribute('type','text');
+searchInput.setAttribute('placeholder','Search...');
+searchInput.style.position='fixed';
+searchInput.style.top='90px';
+searchInput.style.right='20px';
+searchInput.style.zIndex='1000';
+searchInput.style.padding='10px 15px';
+searchInput.style.border='1px solid #ddd';
+searchInput.style.borderRadius='5px';
+document.body.appendChild(searchInput);
+searchInput.addEventListener('input',()=>{
+  const query=searchInput.value.toLowerCase();
+  document.querySelectorAll('section, .card, .portfolio-item, h3, p').forEach(el=>{
+    if(el.innerText.toLowerCase().includes(query)&&query!==''){el.style.border='2px solid var(--primary)';el.scrollIntoView({behavior:'smooth',block:'center'});}else{el.style.border='none';}
+  });
+});
+</script>
+
+</body>
+</html>
